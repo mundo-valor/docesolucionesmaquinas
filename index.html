@@ -1,0 +1,2021 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MaqEquímetro | Plataforma de Valuación de Maquinaria y Equipos</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0b0f19;
+      --bg-secondary: #111827;
+      --bg-card: #1f2937;
+      --bg-card-hover: #263345;
+      --bg-input: #0f172a;
+      --border-color: #374151;
+      --border-focus: #38bdf8;
+      --text-primary: #f9fafb;
+      --text-secondary: #9ca3af;
+      --text-muted: #6b7280;
+      --accent-blue: #2563eb;
+      --accent-cyan: #06b6d4;
+      --accent-emerald: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-purple: #8b5cf6;
+      --accent-rose: #f43f5e;
+      --gradient-brand: linear-gradient(135deg, #2563eb 0%, #06b6d4 100%);
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #374151;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #4b5563;
+    }
+
+    /* Top Navigation */
+    .navbar {
+      background: rgba(17, 24, 39, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 0.85rem 2rem;
+    }
+
+    .navbar-container {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-md);
+      background: var(--gradient-brand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
+    }
+
+    .brand-icon svg {
+      width: 20px;
+      height: 20px;
+      fill: white;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(90deg, #ffffff, #93c5fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-tagline {
+      font-size: 0.72rem;
+      color: var(--accent-cyan);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-nav {
+      background: rgba(31, 41, 55, 0.8);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 0.5rem 0.9rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-nav:hover {
+      background: rgba(55, 65, 81, 0.9);
+      border-color: #60a5fa;
+      transform: translateY(-1px);
+      color: #ffffff;
+    }
+
+    .btn-nav.btn-stats {
+      background: rgba(37, 99, 235, 0.2);
+      border-color: rgba(59, 130, 246, 0.4);
+      color: #93c5fd;
+    }
+
+    .btn-nav.btn-stats:hover {
+      background: rgba(37, 99, 235, 0.4);
+      color: #ffffff;
+      border-color: #3b82f6;
+    }
+
+    .btn-nav.btn-reset {
+      background: rgba(239, 68, 68, 0.15);
+      border-color: rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+    }
+
+    .btn-nav.btn-reset:hover {
+      background: rgba(239, 68, 68, 0.3);
+      border-color: #ef4444;
+      color: #ffffff;
+    }
+
+    .btn-nav.btn-donate {
+      background: linear-gradient(135deg, #0070ba 0%, #003087 100%);
+      border-color: #005ea6;
+      color: #ffffff;
+      box-shadow: 0 0 12px rgba(0, 112, 186, 0.35);
+    }
+
+    .btn-nav.btn-donate:hover {
+      background: linear-gradient(135deg, #0079c1 0%, #00457c 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 0 18px rgba(0, 112, 186, 0.6);
+      color: #ffffff;
+    }
+
+    /* Quick Jump Pills Bar */
+    .quick-jump-bar {
+      background: rgba(15, 23, 42, 0.95);
+      border-bottom: 1px solid rgba(55, 65, 81, 0.6);
+      padding: 0.65rem 2rem;
+      position: sticky;
+      top: 61px;
+      z-index: 90;
+      backdrop-filter: blur(8px);
+    }
+
+    .quick-jump-container {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      overflow-x: auto;
+      white-space: nowrap;
+      padding-bottom: 2px;
+    }
+
+    .quick-jump-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-right: 0.4rem;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .pill-link {
+      background: rgba(31, 41, 55, 0.75);
+      border: 1px solid rgba(75, 85, 99, 0.6);
+      color: #cbd5e1;
+      padding: 0.28rem 0.7rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .pill-link:hover {
+      background: var(--accent-blue);
+      border-color: var(--accent-cyan);
+      color: #ffffff;
+      transform: translateY(-1px);
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 2rem 2rem 1.25rem;
+      max-width: 1440px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .hero-title {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.4rem;
+    }
+
+    .hero-subtitle {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      max-width: 950px;
+    }
+
+    /* Main Container Grid */
+    .main-layout {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 2rem 2.5rem;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 395px 1fr;
+      gap: 1.75rem;
+    }
+
+    @media (max-width: 1100px) {
+      .main-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Sidebar / Inputs Panel */
+    .inputs-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--gradient-brand);
+      opacity: 0.8;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(55, 65, 81, 0.5);
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-title svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--accent-cyan);
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 0.35rem;
+    }
+
+    .form-label span.symbol {
+      color: var(--accent-cyan);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .form-control {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      padding: 0.6rem 0.85rem;
+      font-size: 0.95rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.2);
+      background: #131d2e;
+    }
+
+    select.form-control {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%239ca3af'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.75rem center;
+      background-size: 1rem;
+      padding-right: 2.2rem;
+    }
+
+    .input-suffix {
+      position: absolute;
+      right: 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .accordion {
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-bottom: 0.75rem;
+    }
+
+    .accordion-header {
+      background: rgba(31, 41, 55, 0.5);
+      padding: 0.75rem 1rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+      user-select: none;
+      transition: background 0.2s;
+    }
+
+    .accordion-header:hover {
+      background: rgba(55, 65, 81, 0.5);
+    }
+
+    .accordion-body {
+      padding: 1rem;
+      background: rgba(17, 24, 39, 0.5);
+      display: none;
+    }
+
+    .accordion.active .accordion-body {
+      display: block;
+    }
+
+    .accordion-header svg.chevron {
+      transition: transform 0.2s;
+    }
+
+    .accordion.active .accordion-header svg.chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Content Area */
+    .content-area {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .section-title-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent-cyan);
+      background: rgba(6, 182, 212, 0.1);
+      border: 1px solid rgba(6, 182, 212, 0.3);
+      padding: 3px 10px;
+      border-radius: 9999px;
+    }
+
+    /* Valuation Methods Grid */
+    .methods-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .method-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.25s ease;
+      position: relative;
+      scroll-margin-top: 130px;
+    }
+
+    .method-card:hover {
+      transform: translateY(-2px);
+      border-color: #60a5fa;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .method-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.75rem;
+    }
+
+    .method-number {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .method-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: 2px;
+    }
+
+    .method-badge {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      background: rgba(59, 130, 246, 0.15);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+
+    .method-val {
+      margin: 0.75rem 0 1rem;
+    }
+
+    .method-label-sm {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .method-amount {
+      font-size: 1.45rem;
+      font-weight: 800;
+      font-family: 'JetBrains Mono', monospace;
+      color: #38bdf8;
+    }
+
+    .method-details {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(55, 65, 81, 0.4);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.45rem 0.8rem;
+    }
+
+    .method-detail-item {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .method-detail-label {
+      color: var(--text-muted);
+    }
+
+    .method-detail-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* Lower Section: Statistics & Comparison */
+    .bottom-section {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: 2rem;
+      position: relative;
+      scroll-margin-top: 130px;
+    }
+
+    .bottom-section::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #10b981, #06b6d4, #3b82f6);
+    }
+
+    /* Summary Stats Grid at bottom */
+    .stats-hero-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-hero-card {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.25rem;
+      position: relative;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-hero-card.highlight {
+      background: linear-gradient(145deg, #1e293b, #0f172a);
+      border-color: rgba(16, 185, 129, 0.5);
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.15);
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-secondary);
+      margin-bottom: 0.35rem;
+    }
+
+    .stat-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      font-family: 'JetBrains Mono', monospace;
+      color: #34d399;
+    }
+
+    .stat-hero-card:not(.highlight) .stat-value {
+      color: var(--text-primary);
+    }
+
+    .stat-subtext {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    /* Tables Grid */
+    .tables-section {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    @media (max-width: 900px) {
+      .tables-section {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .data-table-container {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .table-header-title {
+      padding: 0.9rem 1.25rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      background: rgba(31, 41, 55, 0.5);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    .data-table th {
+      background: rgba(31, 41, 55, 0.4);
+      text-align: left;
+      padding: 0.75rem 1rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      letter-spacing: 0.5px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .data-table td {
+      padding: 0.65rem 1rem;
+      border-bottom: 1px solid rgba(55, 65, 81, 0.4);
+      color: var(--text-primary);
+    }
+
+    .data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .data-table tr:hover td {
+      background: rgba(55, 65, 81, 0.25);
+    }
+
+    .data-table td.num {
+      text-align: right;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+    }
+
+    /* Bottom Actions Area */
+    .bottom-actions-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .bottom-return-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .btn-return-top-banner {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border: 1px solid #3b82f6;
+      color: #93c5fd;
+      padding: 0.75rem 1.75rem;
+      border-radius: var(--radius-md);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 15px rgba(37, 99, 235, 0.2);
+    }
+
+    .btn-return-top-banner:hover {
+      background: var(--gradient-brand);
+      color: #ffffff;
+      border-color: #38bdf8;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(6, 182, 212, 0.4);
+    }
+
+    .donation-callout-card {
+      background: linear-gradient(145deg, #172554, #0f172a);
+      border: 1px solid rgba(59, 130, 246, 0.5);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      box-shadow: 0 0 25px rgba(37, 99, 235, 0.2);
+    }
+
+    .donation-callout-text {
+      max-width: 650px;
+    }
+
+    .donation-callout-question {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .donation-callout-desc {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+
+    .btn-donate-callout {
+      background: linear-gradient(135deg, #0070ba 0%, #003087 100%);
+      border: 1px solid #38bdf8;
+      color: #ffffff;
+      padding: 0.75rem 1.6rem;
+      border-radius: var(--radius-md);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 15px rgba(0, 112, 186, 0.4);
+    }
+
+    .btn-donate-callout:hover {
+      background: linear-gradient(135deg, #0079c1 0%, #00457c 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.6);
+      color: #ffffff;
+    }
+
+    /* Floating Back to Top Button */
+    .btn-floating-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--gradient-brand);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+      transition: all 0.25s ease;
+      z-index: 99;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+    }
+
+    .btn-floating-top.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .btn-floating-top:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 6px 20px rgba(6, 182, 212, 0.6);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: auto;
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-color);
+      padding: 1.5rem 2rem;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        color: #000;
+      }
+      .navbar, .quick-jump-bar, .inputs-panel, .btn-floating-top, .btn-nav, .bottom-actions-container {
+        display: none !important;
+      }
+      .main-layout {
+        display: block;
+        padding: 0;
+      }
+      .method-card, .data-table-container, .bottom-section, .stat-hero-card {
+        background: #fff !important;
+        color: #000 !important;
+        border: 1px solid #ddd !important;
+        box-shadow: none !important;
+      }
+      .method-amount, .stat-value, .data-table td.num {
+        color: #000 !important;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="#top" class="brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm6 12H6v-1c0-2 4-3.1 6-3.1s6 1.1 6 3.1v1z"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">MaqEquímetro</span>
+          <span class="brand-tagline">Sistema Integral de Valuación de Maquinaria</span>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <a href="#seccion-estadisticas" class="btn-nav btn-stats">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 3v18h18M7 16l4-4 4 4 6-6"/>
+          </svg>
+          Ir a Estadísticas
+        </a>
+        <button type="button" class="btn-nav btn-reset" onclick="resetToZeroAndMin()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+            <path d="M3 3v5h5"/>
+          </svg>
+          Restablecer Valores
+        </button>
+        <a href="https://paypal.me/spilimcurso" target="_blank" rel="noopener noreferrer" class="btn-nav btn-donate">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.067 8.478c.492.88.556 2.014.3 3.327-.74 3.806-3.27 5.725-7.39 5.725h-2.1c-.48 0-.88.35-.97.82l-.93 4.88-.04.22c-.05.28-.29.49-.57.49H4.61c-.38 0-.66-.36-.59-.73L7.38 3.51c.07-.37.39-.64.77-.64h6.58c2.61 0 4.39.57 5.337 1.868.528.728.762 1.638.6 2.74z"/>
+          </svg>
+          Donar con PayPal
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Quick Jump Anchor Bar -->
+  <div class="quick-jump-bar">
+    <div class="quick-jump-container">
+      <span class="quick-jump-label">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 2v7h7"/></svg>
+        Resultados:
+      </span>
+      <a href="#card-LR" class="pill-link">1. Línea Recta</a>
+      <a href="#card-K" class="pill-link">2. Kuentzle</a>
+      <a href="#card-R" class="pill-link">3. Ross</a>
+      <a href="#card-KM" class="pill-link">4. K-Maqcaro</a>
+      <a href="#card-HC" class="pill-link">5. Hélio de Caires</a>
+      <a href="#card-SMIEC" class="pill-link">6. SMIEC</a>
+      <a href="#card-SMIECM" class="pill-link">7. SMIECM</a>
+      <a href="#card-ASA" class="pill-link">8. ASALICO</a>
+      <a href="#card-IC" class="pill-link">9. Criticidad</a>
+      <a href="#card-WR" class="pill-link">10. Curvas WR</a>
+      <a href="#card-EDS" class="pill-link">11. Curvas EDS</a>
+      <a href="#card-H" class="pill-link">12. Heideck</a>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <header class="hero">
+    <h1 class="hero-title">Modelado y Comparativa de Métodos de Valuación</h1>
+    <p class="hero-subtitle">
+      Plataforma interactiva para la determinación del valor actual de maquinaria y equipos industriales aplicando simultáneamente 12 metodologías normativas y estadísticas con factores de ajuste técnico, esfuerzo, jornada y mercado.
+    </p>
+  </header>
+
+  <!-- Main Container -->
+  <main class="main-layout">
+
+    <!-- Inputs Column -->
+    <aside class="inputs-panel">
+
+      <!-- Common Data Card -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+            </svg>
+            Datos Comunes del Activo
+          </h2>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="inputCNR">
+            Costo Nuevo de Reposición <span class="symbol">(CNR)</span>
+          </label>
+          <div class="input-wrapper">
+            <input type="text" id="inputCNR" class="form-control" value="150.000,00" onfocus="handleInputFocus(this)" onblur="handleInputBlur(this, 2)" oninput="calculateAll()">
+            <span class="input-suffix">Bs.</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="inputR">
+            Factor de Rescate <span class="symbol">(r)</span>
+          </label>
+          <div class="input-wrapper">
+            <input type="text" id="inputR" class="form-control" value="10,00" onfocus="handleInputFocus(this)" onblur="handleInputBlur(this, 2)" oninput="calculateAll()">
+            <span class="input-suffix">%</span>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+          <div class="form-group">
+            <label class="form-label" for="inputEA">
+              Edad Aparente <span class="symbol">(ea)</span>
+            </label>
+            <div class="input-wrapper">
+              <input type="text" id="inputEA" class="form-control" value="7,00" onfocus="handleInputFocus(this)" onblur="handleInputBlur(this, 2)" oninput="calculateAll()">
+              <span class="input-suffix">años</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="inputVU">
+              Vida Útil Total <span class="symbol">(vu)</span>
+            </label>
+            <div class="input-wrapper">
+              <input type="text" id="inputVU" class="form-control" value="15,00" onfocus="handleInputFocus(this)" onblur="handleInputBlur(this, 2)" oninput="calculateAll()">
+              <span class="input-suffix">años</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="selectMantenimiento">
+            Estado de Mantenimiento
+          </label>
+          <select id="selectMantenimiento" class="form-control" onchange="calculateAll()">
+            <option value="Nulo">Nulo (65%)</option>
+            <option value="Mínimo" selected>Mínimo (75%)</option>
+            <option value="Normal">Normal (85%)</option>
+            <option value="Riguroso">Riguroso (95%)</option>
+            <option value="Perfecto">Perfecto (100%)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="selectCarga">
+            Carga de Trabajo
+          </label>
+          <select id="selectCarga" class="form-control" onchange="calculateAll()">
+            <option value="Extrema">Extrema (65%)</option>
+            <option value="Fuerte">Fuerte (75%)</option>
+            <option value="Normal">Normal (85%)</option>
+            <option value="Suave">Suave (95%)</option>
+            <option value="Nula" selected>Nula (100%)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="selectObsolescencia">
+            Obsolescencia Tecnológica
+          </label>
+          <select id="selectObsolescencia" class="form-control" onchange="calculateAll()">
+            <option value="Muy Alta">Muy Alta (75%)</option>
+            <option value="Alta">Alta (85%)</option>
+            <option value="Media">Media (90%)</option>
+            <option value="Baja">Baja (95%)</option>
+            <option value="Nula" selected>Nula (100%)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="selectMercado">
+            Condiciones de Mercado
+          </label>
+          <select id="selectMercado" class="form-control" onchange="calculateAll()">
+            <option value="Inexistente">Inexistente (60%)</option>
+            <option value="Malo">Malo (70%)</option>
+            <option value="Regular">Regular (80%)</option>
+            <option value="Bueno">Bueno (90%)</option>
+            <option value="Muy Bueno" selected>Muy Bueno (100%)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Specific Parameters Accordion: Authentic Heideck Method (Method 12) -->
+      <div class="accordion active" id="accHeideckAutentico">
+        <div class="accordion-header" onclick="toggleAccordion('accHeideckAutentico')">
+          <span>⚙️ Auténtico Criterio Heideck (Maquinaria)</span>
+          <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <div class="accordion-body">
+          <div class="form-group">
+            <label class="form-label" for="inputJornadaH">
+              Jornada de Trabajo Diaria <span class="symbol">(h)</span>
+            </label>
+            <div class="input-wrapper">
+              <input type="text" id="inputJornadaH" class="form-control" value="8,00" onfocus="handleInputFocus(this)" onblur="handleInputBlur(this, 2)" oninput="calculateAll()">
+              <span class="input-suffix">h/día</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Curva de Esfuerzo (Tabla 55)</label>
+            <select id="selectHeideckEsfuerzo" class="form-control" onchange="calculateAll()">
+              <option value="1">1 — Ligero (Lc: 100%, nc: 1,37)</option>
+              <option value="2" selected>2 — Normal (Lc: 80%, nc: 1,25)</option>
+              <option value="3">3 — Límite permisible (Lc: 55%, nc: 1,28)</option>
+              <option value="4">4 — Sobrecargado (Lc: 30%, nc: 1,55)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Nota Estado / Construcción (Tabla 56)</label>
+            <select id="selectHeideckEstado" class="form-control" onchange="calculateAll()">
+              <option value="1">1 — Bueno, moderna (bc: 0%)</option>
+              <option value="2" selected>2 — Mediano, moderna (bc: 10%)</option>
+              <option value="3">3a — Malo, moderna / 3b — Bueno, anticuada (bc: 20%)</option>
+              <option value="4">4 — Mediano, anticuada (bc: 30%)</option>
+              <option value="5">5 — Malo, anticuada (bc: 40%)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Specific Parameters Accordion: SMIECM -->
+      <div class="accordion" id="accSMIECM">
+        <div class="accordion-header" onclick="toggleAccordion('accSMIECM')">
+          <span>⚙️ Parámetros SMIECM</span>
+          <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <div class="accordion-body">
+          <div class="form-group">
+            <label class="form-label">Tipo de Máquina y Equipo</label>
+            <select id="selectTipoSMIECM" class="form-control" onchange="calculateAll()">
+              <option value="Computación">Computación (vu: 5)</option>
+              <option value="Electrónicos">Electrónicos (vu: 8)</option>
+              <option value="Envasado o Empaque" selected>Envasado o Empaque (vu: 20)</option>
+              <option value="Transformación Química o Física">Transformación Química o Física (vu: 25)</option>
+              <option value="Impresión Litográficas-Tipográficas">Impresión Litográficas-Tipográficas (vu: 25)</option>
+              <option value="Transporte y Almacenamiento">Transporte y Almacenamiento (vu: 30)</option>
+              <option value="Servicios">Servicios (vu: 30)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Condición Física</label>
+            <select id="selectCondicionSMIECM" class="form-control" onchange="calculateAll()">
+              <option value="Chatarra ">Chatarra</option>
+              <option value="Requiere reparaciones mayores ">Requiere reparaciones mayores</option>
+              <option value="Pobre">Pobre</option>
+              <option value="Sufren paradas frecuentes ">Sufre paradas frecuentes</option>
+              <option value="Usada requiere reparaciones considerables">Usada con reparaciones considerables</option>
+              <option value="Usable ">Usable</option>
+              <option value="Requiere reparaciones Menores">Requiere reparaciones Menores</option>
+              <option value="Regular ">Regular</option>
+              <option value="Reparada o renovada ">Reparada o renovada</option>
+              <option value="Bueno " selected>Bueno</option>
+              <option value="Muy poco uso">Muy poco uso</option>
+              <option value="Muy Bueno">Muy Bueno</option>
+              <option value="Nueva">Nueva</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Tipo de Condición para FC</label>
+            <select id="selectTipoCondSMIECM" class="form-control" onchange="calculateAll()">
+              <option value="Mínimo">Mínimo</option>
+              <option value="Medio">Medio</option>
+              <option value="Máximo" selected>Máximo</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Specific Parameters Accordion: Criticidad -->
+      <div class="accordion" id="accIC">
+        <div class="accordion-header" onclick="toggleAccordion('accIC')">
+          <span>🎯 Factores Índice de Criticidad</span>
+          <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <div class="accordion-body">
+          <div class="form-group">
+            <label class="form-label">Complejidad Tecnológica</label>
+            <select id="selectIC_Complejidad" class="form-control" onchange="calculateAll()">
+              <option value="Muy Compleja">Muy Compleja (0)</option>
+              <option value="Compleja">Compleja (+1)</option>
+              <option value="No Existe" selected>No Existe (+2)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Importancia en el Proceso</label>
+            <select id="selectIC_Importancia" class="form-control" onchange="calculateAll()">
+              <option value="Muy Importante" selected>Muy Importante (0)</option>
+              <option value="Importante">Importante (+1)</option>
+              <option value="Poca Importancia">Poca Importancia (+2)</option>
+              <option value="Sin importancia">Sin importancia (+3)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Origen del Equipo</label>
+            <select id="selectIC_Origen" class="form-control" onchange="calculateAll()">
+              <option value="Importado" selected>Importado (0)</option>
+              <option value="Nacional">Nacional (+1)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Tasa de Fallas</label>
+            <select id="selectIC_Fallas" class="form-control" onchange="calculateAll()">
+              <option value="Alta">Alta (+2)</option>
+              <option value="Media">Media (+1)</option>
+              <option value="Baja" selected>Baja (0)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Jornada de Trabajo</label>
+            <select id="selectIC_Jornada" class="form-control" onchange="calculateAll()">
+              <option value="Alta">Alta (+2)</option>
+              <option value="Media" selected>Media (+1)</option>
+              <option value="Baja">Baja (0)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Monto de la Inversión</label>
+            <select id="selectIC_Inversion" class="form-control" onchange="calculateAll()">
+              <option value="Alta" selected>Alta (0)</option>
+              <option value="media">Media (+1)</option>
+              <option value="Baja">Baja (+2)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Specific Parameters Accordion: Curvas -->
+      <div class="accordion" id="accCurvas">
+        <div class="accordion-header" onclick="toggleAccordion('accCurvas')">
+          <span>📈 Curvas WR y EDS</span>
+          <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <div class="accordion-body">
+          <div class="form-group">
+            <label class="form-label">Tipo de Curva WR (Winfrey)</label>
+            <select id="selectCurvaWR" class="form-control" onchange="calculateAll()">
+              <option value="L0">L0</option>
+              <option value="L2">L2</option>
+              <option value="R3" selected>R3</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Tipo Conservación EDS</label>
+            <select id="selectTipoEDS" class="form-control" onchange="calculateAll()">
+              <option value="Regular">Regular Conservación</option>
+              <option value="Bueno" selected>Buena Conservación</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- Content Column -->
+    <div class="content-area">
+
+      <!-- Methods Section -->
+      <section>
+        <div class="section-title-wrap">
+          <h2 class="section-title">
+            <span>📊 Resultados Individuales por Modelo de Valuación</span>
+          </h2>
+          <span class="section-tag">12 Modelos Matemáticos</span>
+        </div>
+
+        <div class="methods-grid" id="methodsCardsGrid">
+          <!-- Dynamically populated -->
+        </div>
+      </section>
+
+      <!-- Bottom Statistics & Comparison Section -->
+      <section id="seccion-estadisticas" class="bottom-section">
+        <div class="section-title-wrap" style="margin-bottom: 1.5rem;">
+          <h2 class="section-title">
+            <span>📈 Estadísticas Descriptivas y Resumen Comparativo</span>
+          </h2>
+          <span class="section-tag" style="background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.4); color: #34d399;">
+            Consolidado de los 12 Métodos
+          </span>
+        </div>
+
+        <!-- 4 Key Metrics Cards -->
+        <div class="stats-hero-grid">
+          <div class="stat-hero-card highlight">
+            <div class="stat-label">Valor Promedio (Media)</div>
+            <div class="stat-value" id="statMedia">0,00 Bs.</div>
+            <div class="stat-subtext">Consenso de los 12 métodos</div>
+          </div>
+
+          <div class="stat-hero-card">
+            <div class="stat-label">Mediana</div>
+            <div class="stat-value" id="statMediana">0,00 Bs.</div>
+            <div class="stat-subtext">Punto central de la distribución</div>
+          </div>
+
+          <div class="stat-hero-card">
+            <div class="stat-label">Desviación Estándar</div>
+            <div class="stat-value" id="statDesv">0,00 Bs.</div>
+            <div class="stat-subtext" id="statCV">CV: 0,00%</div>
+          </div>
+
+          <div class="stat-hero-card">
+            <div class="stat-label">Rango Estimado</div>
+            <div class="stat-value" id="statRango">0,00 Bs.</div>
+            <div class="stat-subtext" id="statMinMax">Mín: 0,00 Bs. | Máx: 0,00 Bs.</div>
+          </div>
+        </div>
+
+        <!-- Summary & Stats Tables Grid -->
+        <div class="tables-section">
+          
+          <!-- Summary Comparison Table -->
+          <div class="data-table-container">
+            <div class="table-header-title">
+              <span>📋 Resumen de Resultados por Método</span>
+              <span style="font-size: 0.75rem; color: var(--text-muted);">12 Métodos Evaluados</span>
+            </div>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Método de Valuación</th>
+                  <th style="text-align: right;">Valor Actual (Bs.)</th>
+                </tr>
+              </thead>
+              <tbody id="summaryTableBody">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Descriptive Statistics Table -->
+          <div class="data-table-container">
+            <div class="table-header-title">
+              <span>📐 Estadísticas Descriptivas del Estudio</span>
+            </div>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Métrica Estadística</th>
+                  <th style="text-align: right;">Valor Calculado</th>
+                </tr>
+              </thead>
+              <tbody id="statsTableBody">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+
+        <!-- Bottom Actions Area -->
+        <div class="bottom-actions-container">
+          
+          <!-- Return to Top Button below tables -->
+          <div class="bottom-return-wrap">
+            <button type="button" class="btn-return-top-banner" onclick="scrollToTop()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M18 15l-6-6-6 6"/>
+              </svg>
+              Regresar a la Parte Superior
+            </button>
+          </div>
+
+          <!-- Interactive Donation Callout Banner -->
+          <div class="donation-callout-card">
+            <div class="donation-callout-text">
+              <div class="donation-callout-question">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                  <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+                ¿Ha sido útil esta herramienta?
+              </div>
+              <p class="donation-callout-desc">
+                Colabora con el proyecto donando para apoyar la investigación, desarrollo y mantenimiento continuo de herramientas computacionales para la ingeniería de tasación.
+              </p>
+            </div>
+            <a href="https://paypal.me/spilimcurso" target="_blank" rel="noopener noreferrer" class="btn-donate-callout">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20.067 8.478c.492.88.556 2.014.3 3.327-.74 3.806-3.27 5.725-7.39 5.725h-2.1c-.48 0-.88.35-.97.82l-.93 4.88-.04.22c-.05.28-.29.49-.57.49H4.61c-.38 0-.66-.36-.59-.73L7.38 3.51c.07-.37.39-.64.77-.64h6.58c2.61 0 4.39.57 5.337 1.868.528.728.762 1.638.6 2.74z"/>
+              </svg>
+              Donar con PayPal
+            </a>
+          </div>
+
+        </div>
+
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- Floating Back to Top Button -->
+  <button id="btnScrollTop" class="btn-floating-top" onclick="scrollToTop()" title="Regresar a la parte superior">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+      <path d="M18 15l-6-6-6 6"/>
+    </svg>
+  </button>
+
+  <!-- Footer -->
+  <footer>
+    <p>MaqEquímetro • Modelo Valuatorio de Maquinaria y Equipos Industriales (12 Métodos) • Formato: Puntos en miles (.) y comas en decimales (,)</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // --- FORMATTING UTILITIES: DOTS IN THOUSANDS, COMMAS IN DECIMALS ---
+    function parseInput(str) {
+      if (!str) return 0;
+      let clean = str.toString().trim().replace(/\./g, '').replace(',', '.');
+      let val = parseFloat(clean);
+      return isNaN(val) ? 0 : val;
+    }
+
+    function formatNumber(amount, decimals = 2) {
+      if (isNaN(amount) || amount === null || typeof amount === 'undefined') return "0,00";
+      const num = Number(amount);
+      const parts = num.toFixed(decimals).split('.');
+      const integerPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+      return `${integerPart},${parts[1]}`;
+    }
+
+    function formatMoney(amount, decimals = 2) {
+      return `${formatNumber(amount, decimals)} Bs.`;
+    }
+
+    function handleInputFocus(input) {
+      let val = parseInput(input.value);
+      if (val === 0) {
+        input.value = '';
+      } else {
+        input.value = val.toString().replace('.', ',');
+      }
+    }
+
+    function handleInputBlur(input, decimals = 2) {
+      let val = parseInput(input.value);
+      input.value = formatNumber(val, decimals);
+      calculateAll();
+    }
+
+    function mround(number, multiple) {
+      return Math.round(number / multiple) * multiple;
+    }
+
+    // --- LOOKUP TABLES DEFINITIONS ---
+    const TBL_MANTENIMIENTO_ADJ = { "Nulo": 65, "Mínimo": 75, "Normal": 85, "Riguroso": 95, "Perfecto": 100 };
+    const TBL_CARGA_ADJ = { "Nula": 100, "Suave": 95, "Normal": 85, "Fuerte": 75, "Extrema": 65 };
+    const TBL_OBSOLESCENCIA_ADJ = { "Nula": 100, "Baja": 95, "Media": 90, "Alta": 85, "Muy Alta": 75 };
+    const TBL_MERCADO_ADJ = { "Muy Bueno": 100, "Bueno": 90, "Regular": 80, "Malo": 70, "Inexistente": 60 };
+
+    const TBL_HELIO_MANT = { "Nulo": 0, "Mínimo": 5, "Normal": 10, "Riguroso": 15, "Perfecto": 20 };
+    const TBL_HELIO_CARGA = { "Nula": 0, "Suave": 5, "Normal": 10, "Fuerte": 15, "Extrema": 20 };
+    const TBL_HELIO_OBS = { "Nula": 100, "Baja": 95, "Media": 90, "Alta": 85, "Muy Alta": 75 };
+    const TBL_HELIO_MERC = { "Muy Bueno": 100, "Bueno": 90, "Regular": 80, "Malo": 70, "Inexistente": 60 };
+
+    const TBL_SMIEC_COND = { "Nuevo": 5, "Muy Bueno": 15, "Bueno": 35, "Regular": 55, "Malo": 90 };
+    const TBL_SMIEC_OBS = { "1 a 6 años": 15, "7 a 12 años": 30, "13 a 18 años": 45, "19 a 24 años": 60, "25 a 30 años": 75 };
+
+    const TBL_SMIECM_EQUIPOS = {
+      "Transporte y Almacenamiento": { vu: 30, A: 40, B: 50, C: 10 },
+      "Transformación Química o Física": { vu: 25, A: 40, B: 40, C: 20 },
+      "Envasado o Empaque": { vu: 20, A: 30, B: 40, C: 30 },
+      "Servicios": { vu: 30, A: 40, B: 40, C: 20 },
+      "Computación": { vu: 5, A: 30, B: 30, C: 40 },
+      "Electrónicos": { vu: 8, A: 30, B: 30, C: 40 },
+      "Impresión Litográficas-Tipográficas": { vu: 25, A: 40, B: 30, C: 30 }
+    };
+
+    const TBL_SMIECM_FC = {
+      "Nueva": { "Mínimo": 0, "Medio": 0, "Máximo": 0 },
+      "Muy Bueno": { "Mínimo": 2.5, "Medio": 3.75, "Máximo": 5 },
+      "Muy poco uso": { "Mínimo": 5, "Medio": 7.5, "Máximo": 10 },
+      "Bueno ": { "Mínimo": 15, "Medio": 17.5, "Máximo": 20 },
+      "Reparada o renovada ": { "Mínimo": 20, "Medio": 22.5, "Máximo": 25 },
+      "Regular ": { "Mínimo": 30, "Medio": 35, "Máximo": 40 },
+      "Requiere reparaciones Menores": { "Mínimo": 45, "Medio": 47.5, "Máximo": 50 },
+      "Usable ": { "Mínimo": 55, "Medio": 57.5, "Máximo": 60 },
+      "Usada requiere reparaciones considerables": { "Mínimo": 65, "Medio": 67.5, "Máximo": 70 },
+      "Sufren paradas frecuentes ": { "Mínimo": 75, "Medio": 77.5, "Máximo": 80 },
+      "Pobre": { "Mínimo": 85, "Medio": 87.5, "Máximo": 90 },
+      "Requiere reparaciones mayores ": { "Mínimo": 95, "Medio": 95, "Máximo": 95 },
+      "Chatarra ": { "Mínimo": 97.5, "Medio": 98.75, "Máximo": 100 }
+    };
+
+    const TBL_CRITICIDAD = {
+      complejidad: { "No Existe": 2, "Compleja": 1, "Muy Compleja": 0 },
+      importancia: { "Sin importancia": 3, "Poca Importancia": 2, "Importante": 1, "Muy Importante": 0 },
+      origen: { "Nacional": 1, "Importado": 0 },
+      fallas: { "Baja": 0, "Media": 1, "Alta": 2 },
+      jornada: { "Baja": 0, "Media": 1, "Alta": 2 },
+      inversion: { "Baja": 2, "media": 1, "Alta": 0 }
+    };
+
+    const TBL_WR = {
+      0: { L0: 100, L2: 100, R3: 100 },
+      5: { L0: 98.9, L2: 100, R3: 99.9 },
+      10: { L0: 97.1, L2: 99.9, R3: 99.8 },
+      15: { L0: 94.9, L2: 99.6, R3: 99.6 },
+      20: { L0: 92.5, L2: 99.2, R3: 99.3 },
+      25: { L0: 89.8, L2: 98.5, R3: 98.9 },
+      30: { L0: 86.9, L2: 97.6, R3: 98.4 },
+      35: { L0: 83.9, L2: 96.4, R3: 97.8 },
+      40: { L0: 80.9, L2: 94.9, R3: 96.9 },
+      45: { L0: 77.9, L2: 92.8, R3: 95.8 },
+      50: { L0: 74.7, L2: 90.1, R3: 94.5 },
+      55: { L0: 71.6, L2: 86.7, R3: 92.8 },
+      60: { L0: 68.5, L2: 82.8, R3: 90.8 },
+      65: { L0: 65.4, L2: 78.3, R3: 88.4 },
+      70: { L0: 62.3, L2: 73.5, R3: 85.5 },
+      75: { L0: 59.6, L2: 68.5, R3: 82.1 },
+      80: { L0: 56.3, L2: 63.4, R3: 78 },
+      85: { L0: 53.3, L2: 58.4, R3: 73.3 },
+      90: { L0: 50.4, L2: 53.5, R3: 67.8 },
+      95: { L0: 47.6, L2: 48.7, R3: 61.6 },
+      100: { L0: 44.8, L2: 44.3, R3: 54.7 },
+      105: { L0: 42.1, L2: 40.1, R3: 47.3 },
+      110: { L0: 39.5, L2: 36.2, R3: 39.6 },
+      115: { L0: 36.9, L2: 32.6, R3: 32 },
+      120: { L0: 34.4, L2: 29.2, R3: 24.8 },
+      125: { L0: 32.1, L2: 26.1, R3: 18.3 },
+      130: { L0: 29.7, L2: 23.3, R3: 12.9 },
+      135: { L0: 27.6, L2: 20.6, R3: 8.6 },
+      140: { L0: 25.5, L2: 18.2, R3: 5.3 },
+      145: { L0: 23.5, L2: 15.9, R3: 3 },
+      150: { L0: 21.5, L2: 13.9, R3: 1.5 },
+      155: { L0: 19.7, L2: 12, R3: 0.6 },
+      160: { L0: 18, L2: 10.3, R3: 0.1 },
+      165: { L0: 16.4, L2: 8.7, R3: 0.1 },
+      170: { L0: 14.9, L2: 7.3, R3: 0.1 },
+      175: { L0: 13.5, L2: 6.1, R3: 0.1 },
+      180: { L0: 12.1, L2: 5, R3: 0.1 },
+      185: { L0: 10.9, L2: 4.1, R3: 0.1 },
+      190: { L0: 9.8, L2: 3.3, R3: 0.1 }
+    };
+
+    const TBL_EDS = {
+      0: { Bueno: 0.95, Regular: 0.95 },
+      5: { Bueno: 0.91, Regular: 0.89 },
+      10: { Bueno: 0.87, Regular: 0.82 },
+      15: { Bueno: 0.83, Regular: 0.76 },
+      20: { Bueno: 0.79, Regular: 0.71 },
+      25: { Bueno: 0.76, Regular: 0.67 },
+      30: { Bueno: 0.72, Regular: 0.63 },
+      35: { Bueno: 0.68, Regular: 0.59 },
+      40: { Bueno: 0.65, Regular: 0.55 },
+      45: { Bueno: 0.62, Regular: 0.52 },
+      50: { Bueno: 0.58, Regular: 0.49 },
+      55: { Bueno: 0.55, Regular: 0.45 },
+      60: { Bueno: 0.52, Regular: 0.42 },
+      65: { Bueno: 0.49, Regular: 0.39 },
+      70: { Bueno: 0.47, Regular: 0.37 },
+      75: { Bueno: 0.44, Regular: 0.35 },
+      80: { Bueno: 0.41, Regular: 0.32 },
+      85: { Bueno: 0.39, Regular: 0.29 },
+      90: { Bueno: 0.36, Regular: 0.26 },
+      95: { Bueno: 0.34, Regular: 0.24 },
+      100: { Bueno: 0.32, Regular: 0.22 },
+      105: { Bueno: 0.29, Regular: 0.2 },
+      110: { Bueno: 0.27, Regular: 0.18 },
+      115: { Bueno: 0.26, Regular: 0.16 },
+      120: { Bueno: 0.24, Regular: 0.14 },
+      125: { Bueno: 0.22, Regular: 0.12 },
+      130: { Bueno: 0.2, Regular: 0.11 },
+      135: { Bueno: 0.19, Regular: 0.1 },
+      140: { Bueno: 0.17, Regular: 0.1 },
+      145: { Bueno: 0.16, Regular: 0.1 },
+      150: { Bueno: 0.15, Regular: 0.1 },
+      155: { Bueno: 0.14, Regular: 0.1 },
+      160: { Bueno: 0.13, Regular: 0.1 },
+      165: { Bueno: 0.12, Regular: 0.1 },
+      170: { Bueno: 0.11, Regular: 0.1 },
+      175: { Bueno: 0.1, Regular: 0.1 },
+      180: { Bueno: 0.1, Regular: 0.1 },
+      185: { Bueno: 0.1, Regular: 0.1 },
+      190: { Bueno: 0.1, Regular: 0.1 },
+      195: { Bueno: 0.1, Regular: 0.1 },
+      200: { Bueno: 0.1, Regular: 0.1 }
+    };
+
+    // --- TABLAS DEL AUTÉNTICO CRITERIO HEIDECK (TABLAS 55 Y 56) ---
+    const TBL_HEIDECK_ESFUERZO = {
+      "1": { nombre: "1 — Ligero", Lc: 100, nc: 1.37 },
+      "2": { nombre: "2 — Normal", Lc: 80, nc: 1.25 },
+      "3": { nombre: "3 — Límite permisible", Lc: 55, nc: 1.28 },
+      "4": { nombre: "4 — Sobrecargado", Lc: 30, nc: 1.55 }
+    };
+
+    const TBL_HEIDECK_ESTADO = {
+      "1": { nombre: "1 — Bueno, moderna", bc: 0 },
+      "2": { nombre: "2 — Mediano, moderna", bc: 10 },
+      "3": { nombre: "3a — Malo, moderna / 3b — Bueno, anticuada", bc: 20 },
+      "4": { nombre: "4 — Mediano, anticuada", bc: 30 },
+      "5": { nombre: "5 — Malo, anticuada", bc: 40 }
+    };
+
+    function getSMIECMObsolescenceFactor(vu, ea) {
+      if (vu === 30) {
+        if (ea <= 3) return 10;
+        if (ea <= 6) return 25;
+        if (ea <= 10) return 40;
+        if (ea <= 15) return 55;
+        if (ea <= 20) return 70;
+        if (ea <= 25) return 90;
+        return 95;
+      } else if (vu === 25) {
+        if (ea <= 2) return 10;
+        if (ea <= 5) return 20;
+        if (ea <= 10) return 35;
+        if (ea <= 15) return 65;
+        if (ea <= 20) return 75;
+        return 90;
+      } else if (vu === 20) {
+        if (ea <= 2) return 10;
+        if (ea <= 5) return 25;
+        if (ea <= 10) return 45;
+        if (ea <= 15) return 75;
+        return 90;
+      } else if (vu === 8) {
+        if (ea <= 1) return 15;
+        if (ea <= 4) return 45;
+        if (ea <= 7) return 75;
+        return 90;
+      } else { // 5 years
+        if (ea <= 1) return 25;
+        if (ea <= 2) return 45;
+        if (ea <= 4) return 75;
+        return 90;
+      }
+    }
+
+    function toggleAccordion(id) {
+      const el = document.getElementById(id);
+      el.classList.toggle('active');
+    }
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Scroll Top Button Visibility
+    window.addEventListener('scroll', () => {
+      const btn = document.getElementById('btnScrollTop');
+      if (window.scrollY > 300) {
+        btn.classList.add('visible');
+      } else {
+        btn.classList.remove('visible');
+      }
+    });
+
+    // Reset button: Set all numbers to zero and dropdowns to minimum conditions
+    function resetToZeroAndMin() {
+      document.getElementById('inputCNR').value = "0,00";
+      document.getElementById('inputR').value = "0,00";
+      document.getElementById('inputEA').value = "0,00";
+      document.getElementById('inputVU').value = "0,00";
+      document.getElementById('inputJornadaH').value = "0,00";
+
+      document.getElementById('selectMantenimiento').value = 'Nulo';
+      document.getElementById('selectCarga').value = 'Extrema';
+      document.getElementById('selectObsolescencia').value = 'Muy Alta';
+      document.getElementById('selectMercado').value = 'Inexistente';
+      
+      // Heideck mínimo/más desfavorable
+      document.getElementById('selectHeideckEsfuerzo').value = '4'; // Sobrecargado
+      document.getElementById('selectHeideckEstado').value = '5'; // Malo, anticuada (bc = 40%)
+
+      document.getElementById('selectTipoSMIECM').value = 'Computación';
+      document.getElementById('selectCondicionSMIECM').value = 'Chatarra ';
+      document.getElementById('selectTipoCondSMIECM').value = 'Mínimo';
+
+      document.getElementById('selectIC_Complejidad').value = 'Muy Compleja';
+      document.getElementById('selectIC_Importancia').value = 'Muy Importante';
+      document.getElementById('selectIC_Origen').value = 'Importado';
+      document.getElementById('selectIC_Fallas').value = 'Alta';
+      document.getElementById('selectIC_Jornada').value = 'Alta';
+      document.getElementById('selectIC_Inversion').value = 'Alta';
+
+      document.getElementById('selectCurvaWR').value = 'L0';
+      document.getElementById('selectTipoEDS').value = 'Regular';
+
+      calculateAll();
+    }
+
+    function calculateAll() {
+      // 1. Read Common inputs
+      const CNR = parseInput(document.getElementById('inputCNR').value);
+      const r = parseInput(document.getElementById('inputR').value);
+      const ea = parseInput(document.getElementById('inputEA').value);
+      const vu = parseInput(document.getElementById('inputVU').value);
+
+      const stMantenimiento = document.getElementById('selectMantenimiento').value;
+      const stCarga = document.getElementById('selectCarga').value;
+      const stObsolescencia = document.getElementById('selectObsolescencia').value;
+      const stMercado = document.getElementById('selectMercado').value;
+
+      // Base calculations
+      const Vr = CNR * (r / 100);
+      const Bd = CNR - Vr;
+      const rel_ea_vu = vu > 0 ? (ea / vu) : 0;
+
+      // Adjustment factor for general methods
+      const fMant = TBL_MANTENIMIENTO_ADJ[stMantenimiento] || 100;
+      const fCarga = TBL_CARGA_ADJ[stCarga] || 100;
+      const fObs = TBL_OBSOLESCENCIA_ADJ[stObsolescencia] || 100;
+      const fMerc = TBL_MERCADO_ADJ[stMercado] || 100;
+
+      const FA_General = (1 + (fMant/100 - 1) + (fCarga/100 - 1) + (fObs/100 - 1) + (fMerc/100 - 1));
+
+      // --- METHOD 1: Línea Recta ---
+      const FD_LR = rel_ea_vu;
+      const DT_LR = FD_LR * Bd;
+      const VAL = CNR - DT_LR;
+      const VAA_LR = FA_General * VAL;
+
+      // --- METHOD 2: Kuentzle ---
+      const FD_K = Math.pow(rel_ea_vu, 2);
+      const DT_K = FD_K * Bd;
+      const VAK = CNR - DT_K;
+      const VAA_K = FA_General * VAK;
+
+      // --- METHOD 3: Ross (Independiente) ---
+      const FD_R = 0.5 * (Math.pow(rel_ea_vu, 2) + rel_ea_vu);
+      const DT_R = FD_R * Bd;
+      const VAR_val = CNR - DT_R;
+      const VAA_R = FA_General * VAR_val;
+
+      // --- METHOD 4: K-Maqcaro ---
+      const FD_KM = (CNR > 0 && r > 0) ? (1 - Math.pow(r / 100, rel_ea_vu)) : 0;
+      const DT_KM = FD_KM * Bd;
+      const VAKM = CNR - DT_KM;
+      const VAA_KM = FA_General * VAKM;
+
+      // --- METHOD 5: Hélio de Caires ---
+      const mu = TBL_HELIO_MANT[stMantenimiento] !== undefined ? TBL_HELIO_MANT[stMantenimiento] : 5;
+      const tau = TBL_HELIO_CARGA[stCarga] !== undefined ? TBL_HELIO_CARGA[stCarga] : 0;
+      const f_mu_tau = 0.85308171 * Math.exp(0.067348748 * tau - 0.0416792577 * mu - 0.0010226 * tau * mu);
+      const FD_HC_mu_tau = 1.347961431 / (1 + (0.347961431 * Math.exp(3.579760093 * f_mu_tau * rel_ea_vu)));
+      const DT_HC = (1 - FD_HC_mu_tau) * Bd;
+      const VAHC = CNR - DT_HC;
+      const fObsHC = TBL_HELIO_OBS[stObsolescencia] || 100;
+      const fMercHC = TBL_HELIO_MERC[stMercado] || 100;
+      const FA_HC = (1 + (fObsHC/100 - 1) + (fMercHC/100 - 1));
+      const VAA_HC = FA_HC * VAHC;
+
+      // --- METHOD 6: SMIEC ---
+      let smiec_vida_consumida = "25 a 30 años";
+      if (ea >= 1 && ea <= 6) smiec_vida_consumida = "1 a 6 años";
+      else if (ea >= 7 && ea <= 12) smiec_vida_consumida = "7 a 12 años";
+      else if (ea >= 13 && ea <= 18) smiec_vida_consumida = "13 a 18 años";
+      else if (ea >= 19 && ea <= 24) smiec_vida_consumida = "19 a 24 años";
+
+      const FC_SMIEC = TBL_SMIEC_COND["Nuevo"];
+      const FO_SMIEC = TBL_SMIEC_OBS[smiec_vida_consumida] || 30;
+      const FD_SMIEC = rel_ea_vu * 0.4 + (FC_SMIEC / 100) * 0.4 + (FO_SMIEC / 100) * 0.2;
+      const DT_SMIEC = FD_SMIEC * CNR;
+      const VAS = CNR - DT_SMIEC;
+      const FA_SMIEC = (1 + (fCarga/100 - 1) + (fMerc/100 - 1));
+      const VAA_SMIEC = FA_SMIEC * VAS;
+
+      // --- METHOD 7: SMIECM ---
+      const tipoSMIECM = document.getElementById('selectTipoSMIECM').value;
+      const condSMIECM = document.getElementById('selectCondicionSMIECM').value;
+      const tipoCondSMIECM = document.getElementById('selectTipoCondSMIECM').value;
+      
+      const configEquipo = TBL_SMIECM_EQUIPOS[tipoSMIECM] || { vu: 20, A: 30, B: 40, C: 30 };
+      const vu_smiecm = configEquipo.vu;
+      const A_smiecm = configEquipo.A;
+      const B_smiecm = configEquipo.B;
+      const C_smiecm = configEquipo.C;
+
+      const FC_SMIECM = (TBL_SMIECM_FC[condSMIECM] && TBL_SMIECM_FC[condSMIECM][tipoCondSMIECM] !== undefined) 
+                        ? TBL_SMIECM_FC[condSMIECM][tipoCondSMIECM] : 20;
+      const FO_SMIECM = getSMIECMObsolescenceFactor(vu_smiecm, ea);
+      const FD_SMIECM = (ea / vu_smiecm) * (A_smiecm / 100) + (FC_SMIECM / 100) * (B_smiecm / 100) + (FO_SMIECM / 100) * (C_smiecm / 100);
+      const DT_SMIECM = FD_SMIECM * Bd;
+      const VASM = CNR - DT_SMIECM;
+
+      // --- METHOD 8: ASALICO ---
+      let Vrem = mround((1 - rel_ea_vu) * 100, 5);
+      if (Vrem < 0) Vrem = 0;
+      if (Vrem > 100) Vrem = 100;
+      const Depr_ASALICO_pct = 100 - Vrem;
+      const DT_ASALICO = (Depr_ASALICO_pct / 100) * CNR;
+      const VAASA = CNR - DT_ASALICO;
+      const FA_ASALICO = (1 + (fObs/100 - 1) + (fMerc/100 - 1));
+      const VAA_ASALICO = FA_ASALICO * VAASA;
+
+      // --- METHOD 9: Índice de Criticidad ---
+      const c_comp = document.getElementById('selectIC_Complejidad').value;
+      const c_imp = document.getElementById('selectIC_Importancia').value;
+      const c_orig = document.getElementById('selectIC_Origen').value;
+      const c_fall = document.getElementById('selectIC_Fallas').value;
+      const c_jorn = document.getElementById('selectIC_Jornada').value;
+      const c_inv = document.getElementById('selectIC_Inversion').value;
+
+      const IC_score = (TBL_CRITICIDAD.complejidad[c_comp] || 0) +
+                       (TBL_CRITICIDAD.importancia[c_imp] || 0) +
+                       (TBL_CRITICIDAD.origen[c_orig] || 0) +
+                       (TBL_CRITICIDAD.fallas[c_fall] || 0) +
+                       (TBL_CRITICIDAD.jornada[c_jorn] || 0) +
+                       (TBL_CRITICIDAD.inversion[c_inv] || 0);
+
+      const VAIC = (CNR > 0) ? (CNR / Math.pow(1 + IC_score / 100, ea)) : 0;
+
+      // --- METHOD 10: Curvas WR ---
+      let Vtrans_WR = mround(rel_ea_vu * 100, 5);
+      if (Vtrans_WR < 0) Vtrans_WR = 0;
+      if (Vtrans_WR > 190) Vtrans_WR = 190;
+      const tipoCurvaWR = document.getElementById('selectCurvaWR').value;
+      const wrEntry = TBL_WR[Vtrans_WR] || { L0: 100, L2: 100, R3: 100 };
+      const wrSurvVal = wrEntry[tipoCurvaWR] !== undefined ? wrEntry[tipoCurvaWR] : 95.8;
+      const FD_WR = (100 - wrSurvVal) / 100;
+      const DT_WR = FD_WR * CNR;
+      const VACWR = CNR - DT_WR;
+
+      // --- METHOD 11: Curvas EDS ---
+      let Vtrans_EDS = mround(rel_ea_vu * 100, 5);
+      if (Vtrans_EDS < 0) Vtrans_EDS = 0;
+      if (Vtrans_EDS > 200) Vtrans_EDS = 200;
+      const tipoEDS = document.getElementById('selectTipoEDS').value;
+      const edsEntry = TBL_EDS[Vtrans_EDS] || { Bueno: 0.62, Regular: 0.52 };
+      const vedsVal = edsEntry[tipoEDS] !== undefined ? edsEntry[tipoEDS] : 0.62;
+      const FD_EDS = 1 - vedsVal;
+      const DT_EDS = CNR * FD_EDS;
+      const VACEDS = CNR - DT_EDS;
+
+      // --- METHOD 12: EL AUTÉNTICO CRITERIO HEIDECK ---
+      const h_jornada = parseInput(document.getElementById('inputJornadaH').value);
+      let fh = 1.0;
+      let x_heideck = (vu > 0) ? (ea / vu) * 100 : 0;
+
+      if (h_jornada > 0 && h_jornada !== 8) {
+        fh = Math.pow(h_jornada / 8, 1.262);
+        x_heideck = x_heideck * fh;
+      }
+
+      const optEsfuerzo = document.getElementById('selectHeideckEsfuerzo').value;
+      const paramEsfuerzo = TBL_HEIDECK_ESFUERZO[optEsfuerzo] || TBL_HEIDECK_ESFUERZO["2"];
+      const Lc = paramEsfuerzo.Lc;
+      const nc = paramEsfuerzo.nc;
+
+      let W1_heideck = 0;
+      if (x_heideck > Lc) {
+        W1_heideck = 92.0;
+      } else if (Lc > 0 && x_heideck > 0) {
+        W1_heideck = 92.0 * Math.pow(x_heideck / Lc, nc);
+      }
+
+      const optEstado = document.getElementById('selectHeideckEstado').value;
+      const paramEstado = TBL_HEIDECK_ESTADO[optEstado] || TBL_HEIDECK_ESTADO["2"];
+      const bc = paramEstado.bc;
+
+      let W2_heideck = 0;
+      if (W1_heideck > 90.0) {
+        W2_heideck = 92.0;
+      } else {
+        W2_heideck = bc + ((92.0 - bc) / 90.0) * W1_heideck;
+      }
+
+      const VAH_heideck = (CNR > 0) ? CNR * (1 - W2_heideck / 100) : 0;
+      const DT_heideck = CNR - VAH_heideck;
+      const FD_heideck = W2_heideck / 100;
+
+      // --- ARRAY OF ALL 12 METHODS ---
+      const methods = [
+        { id: "LR", num: "01", name: "Línea Recta", code: "LR", value: VAA_LR, fd: FD_LR, dt: DT_LR, fa: FA_General, tag: "Lineal" },
+        { id: "K", num: "02", name: "Kuentzle", code: "K", value: VAA_K, fd: FD_K, dt: DT_K, fa: FA_General, tag: "Parabólico" },
+        { id: "R", num: "03", name: "Ross", code: "R", value: VAA_R, fd: FD_R, dt: DT_R, fa: FA_General, tag: "Mixto" },
+        { id: "KM", num: "04", name: "K-Maqcaro", code: "KM", value: VAA_KM, fd: FD_KM, dt: DT_KM, fa: FA_General, tag: "Exponencial" },
+        { id: "HC", num: "05", name: "Hélio de Caires", code: "HC", value: VAA_HC, fd: 1 - FD_HC_mu_tau, dt: DT_HC, fa: FA_HC, tag: "Multivariado" },
+        { id: "SMIEC", num: "06", name: "SMIEC", code: "SMIEC", value: VAA_SMIEC, fd: FD_SMIEC, dt: DT_SMIEC, fa: FA_SMIEC, tag: "Multifactorial" },
+        { id: "SMIECM", num: "07", name: "SMIECM", code: "SMIECM", value: VASM, fd: FD_SMIECM, dt: DT_SMIECM, fa: 1.0, tag: "Modificado" },
+        { id: "ASA", num: "08", name: "ASALICO", code: "ASA", value: VAA_ASALICO, fd: Depr_ASALICO_pct / 100, dt: DT_ASALICO, fa: FA_ASALICO, tag: "Tabular" },
+        { id: "IC", num: "09", name: "Índice de Criticidad", code: "IC", value: VAIC, fd: CNR > 0 ? (1 - (VAIC / CNR)) : 0, dt: CNR - VAIC, fa: 1.0, tag: "Ponderado" },
+        { id: "WR", num: "10", name: "Curvas WR", code: "WR", value: VACWR, fd: FD_WR, dt: DT_WR, fa: 1.0, tag: "Supervivencia" },
+        { id: "EDS", num: "11", name: "Curvas EDS", code: "EDS", value: VACEDS, fd: FD_EDS, dt: DT_EDS, fa: 1.0, tag: "Desgaste" },
+        { id: "H", num: "12", name: "Heideck (Auténtico Criterio)", code: "HEIDECK", value: VAH_heideck, fd: FD_heideck, dt: DT_heideck, fa: 1.0, tag: "Maquinaria" }
+      ];
+
+      // --- RENDER METHODS GRID CARDS ---
+      const cardsGrid = document.getElementById('methodsCardsGrid');
+      cardsGrid.innerHTML = '';
+      methods.forEach(m => {
+        const card = document.createElement('div');
+        card.className = 'method-card';
+        card.id = `card-${m.id}`;
+        card.innerHTML = `
+          <div>
+            <div class="method-header">
+              <div>
+                <span class="method-number">#${m.num}</span>
+                <div class="method-name">${m.name}</div>
+              </div>
+              <span class="method-badge">${m.tag}</span>
+            </div>
+            <div class="method-val">
+              <div class="method-label-sm">Valor Actual Estimado</div>
+              <div class="method-amount">${formatMoney(m.value)}</div>
+            </div>
+          </div>
+          <div class="method-details">
+            <div class="method-detail-item">
+              <span class="method-detail-label">Factor Depr. (FD / W₂):</span>
+              <span class="method-detail-val">${formatNumber(m.fd, 4)}</span>
+            </div>
+            <div class="method-detail-item">
+              <span class="method-detail-label">Factor Ajuste (FA):</span>
+              <span class="method-detail-val">${formatNumber(m.fa, 2)}</span>
+            </div>
+            <div class="method-detail-item" style="grid-column: span 2;">
+              <span class="method-detail-label">Depreciación Total (DT):</span>
+              <span class="method-detail-val">${formatMoney(m.dt)}</span>
+            </div>
+          </div>
+        `;
+        cardsGrid.appendChild(card);
+      });
+
+      // --- STATISTICAL CALCULATIONS ---
+      const values = methods.map(m => m.value).filter(v => v > 0);
+      const count = values.length;
+      const sum = values.reduce((a, b) => a + b, 0);
+      const mean = count > 0 ? sum / count : 0;
+
+      let variance = 0;
+      if (count > 1) {
+        const sqDiffs = values.map(v => Math.pow(v - mean, 2));
+        variance = sqDiffs.reduce((a, b) => a + b, 0) / (count - 1);
+      }
+      const stdev = Math.sqrt(variance);
+      const stderr = count > 0 ? stdev / Math.sqrt(count) : 0;
+      const cv = mean > 0 ? (stdev / mean) : 0;
+
+      const sorted = [...values].sort((a, b) => a - b);
+      let median = 0;
+      if (count > 0) {
+        const mid = Math.floor(count / 2);
+        median = (count % 2 !== 0) ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+      }
+
+      const min = count > 0 ? Math.min(...values) : 0;
+      const max = count > 0 ? Math.max(...values) : 0;
+      const range = max - min;
+
+      let skewness = 0;
+      let kurtosis = 0;
+      if (count > 2 && stdev > 0) {
+        const m3 = values.reduce((acc, v) => acc + Math.pow(v - mean, 3), 0);
+        skewness = (count * m3) / ((count - 1) * (count - 2) * Math.pow(stdev, 3));
+      }
+      if (count > 3 && stdev > 0) {
+        const m4 = values.reduce((acc, v) => acc + Math.pow(v - mean, 4), 0);
+        const term1 = (count * (count + 1) * m4) / ((count - 1) * (count - 2) * (count - 3) * Math.pow(stdev, 4));
+        const term2 = (3 * Math.pow(count - 1, 2)) / ((count - 2) * (count - 3));
+        kurtosis = term1 - term2;
+      }
+
+      let modeText = "No Aplica (Valores Únicos)";
+
+      // --- UPDATE UI STATS HERO AT BOTTOM ---
+      document.getElementById('statMedia').textContent = formatMoney(mean);
+      document.getElementById('statMediana').textContent = formatMoney(median);
+      document.getElementById('statDesv').textContent = formatMoney(stdev);
+      document.getElementById('statCV').textContent = `CV: ${formatNumber(cv * 100, 2)}%`;
+      document.getElementById('statRango').textContent = formatMoney(range);
+      document.getElementById('statMinMax').textContent = `Mín: ${formatMoney(min)} | Máx: ${formatMoney(max)}`;
+
+      // --- RENDER SUMMARY TABLE ---
+      const summaryTbody = document.getElementById('summaryTableBody');
+      summaryTbody.innerHTML = '';
+      methods.forEach((m, idx) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td style="color: var(--text-muted); font-size: 0.75rem;">${idx + 1}</td>
+          <td>
+            <a href="#card-${m.id}" style="color:var(--text-primary); text-decoration:none; font-weight:700;">
+              ${m.name}
+            </a> 
+            <span style="font-size:0.7rem; color:var(--text-muted);">(${m.tag})</span>
+          </td>
+          <td class="num">${formatMoney(m.value)}</td>
+        `;
+        summaryTbody.appendChild(tr);
+      });
+
+      // --- RENDER STATS TABLE ---
+      const statsTbody = document.getElementById('statsTableBody');
+      statsTbody.innerHTML = `
+        <tr><td><strong>Media Aritmética</strong></td><td class="num">${formatMoney(mean)}</td></tr>
+        <tr><td><strong>Error Típico</strong></td><td class="num">${formatMoney(stderr)}</td></tr>
+        <tr><td><strong>Mediana</strong></td><td class="num">${formatMoney(median)}</td></tr>
+        <tr><td><strong>Moda</strong></td><td class="num" style="color:var(--text-muted); font-size:0.8rem;">${modeText}</td></tr>
+        <tr><td><strong>Desviación Estándar</strong></td><td class="num">${formatMoney(stdev)}</td></tr>
+        <tr><td><strong>Varianza de la Muestra</strong></td><td class="num">${formatNumber(variance, 2)}</td></tr>
+        <tr><td><strong>Coeficiente de Variación</strong></td><td class="num">${formatNumber(cv, 4)} (${formatNumber(cv * 100, 2)}%)</td></tr>
+        <tr><td><strong>Curtosis</strong></td><td class="num">${formatNumber(kurtosis, 4)}</td></tr>
+        <tr><td><strong>Coeficiente de Asimetría</strong></td><td class="num">${formatNumber(skewness, 4)}</td></tr>
+        <tr><td><strong>Rango</strong></td><td class="num">${formatMoney(range)}</td></tr>
+        <tr><td><strong>Mínimo</strong></td><td class="num">${formatMoney(min)}</td></tr>
+        <tr><td><strong>Máximo</strong></td><td class="num">${formatMoney(max)}</td></tr>
+        <tr><td><strong>Suma Total</strong></td><td class="num">${formatMoney(sum)}</td></tr>
+        <tr><td><strong>Cuenta (N° Métodos)</strong></td><td class="num">${count}</td></tr>
+      `;
+    }
+
+    // Initialize on page load
+    window.addEventListener('load', () => {
+      calculateAll();
+    });
+  </script>
+</body>
+</html>hola
